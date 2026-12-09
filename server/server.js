@@ -9,7 +9,7 @@ app.use(cors({
   origin: 'http://localhost:5173',
 }))
 
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 
 async function getIngredientPrice(itemName, apiKey) {
   const firstUrl = new URL(
