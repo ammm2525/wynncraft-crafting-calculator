@@ -374,6 +374,12 @@ function App() {
         </p>
       </section>
 
+      {dataError && (
+        <p style={{ color: '#F06464', textAlign: 'center' }}>
+          {dataError}
+        </p>
+      )}
+
       {decodedData && (
         <div className="result">
           <section className="total-card">
