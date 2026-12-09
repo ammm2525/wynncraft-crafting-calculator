@@ -6,7 +6,10 @@ import 'dotenv/config'
 const app = express()
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
+    process.env.FRONTEND_ORIGIN,
+  ].filter(Boolean),
 }))
 
 const PORT = process.env.PORT || 3001

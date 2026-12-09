@@ -3,6 +3,9 @@ import './App.css'
 import { decodeCraftHash } from './craftDecoder'
 import { loadCraftData } from './craftData'
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'
+
 function App() {
   function formatRetrievedTime(date: Date | null) {
     if (!date) return 'NOT AVAILABLE'
@@ -164,7 +167,7 @@ function App() {
       })
 
       const response = await fetch(
-        `http://localhost:3001/api/wynnventory/ingredient-prices?${params}`
+        `${API_BASE_URL}/api/wynnventory/ingredient-prices?${params}`
       )
 
       if (!response.ok) {
@@ -207,7 +210,7 @@ function App() {
           const tier = tiers[index]
 
           const response = await fetch(
-            `http://localhost:3001/api/wynnventory/price/${encodeURIComponent(itemName)}?tier=${tier}`
+            `${API_BASE_URL}/api/wynnventory/price/${encodeURIComponent(itemName)}?tier=${tier}`
           )
 
           if (!response.ok) {
